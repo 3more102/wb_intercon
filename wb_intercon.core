@@ -28,6 +28,12 @@ filesets:
       - ">=fusesoc:utils:vlog_tb_utils:1.1.0"
       - ">=award-winning:wishbone:wb_bfm:1.1.0"
 
+  tb_data_resize:
+    files:
+      - rtl/verilog/wb_data_resize.v
+      - bench/wb_data_resize_tb.v
+    file_type: verilogSource
+
   constraints:
     files : [data/wb_intercon.sdc: {file_type : SDC}]
 
@@ -82,6 +88,12 @@ targets:
       isim:
         fuse_options: [-d, BROKEN_CLOG2]
     toplevel: wb_intercon_tb
+
+  sim_data_resize:
+    default_tool: icarus
+    description: Directed 32-to-8 byte-lane and endian checks
+    filesets: [tb_data_resize]
+    toplevel: wb_data_resize_tb
 
 parameters:
   transactions:
