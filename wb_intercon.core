@@ -28,6 +28,12 @@ filesets:
       - ">=fusesoc:utils:vlog_tb_utils:1.1.0"
       - ">=award-winning:wishbone:wb_bfm:1.1.0"
 
+  tb_mux_priority:
+    files:
+      - rtl/verilog/wb_mux.v
+      - bench/wb_mux_priority_tb.v
+    file_type: verilogSource
+
   constraints:
     files : [data/wb_intercon.sdc: {file_type : SDC}]
 
@@ -82,6 +88,12 @@ targets:
       isim:
         fuse_options: [-d, BROKEN_CLOG2]
     toplevel: wb_intercon_tb
+
+  sim_mux_priority:
+    default_tool: icarus
+    description: Directed overlapping-address priority and fallback checks
+    filesets: [tb_mux_priority]
+    toplevel: wb_mux_priority_tb
 
 parameters:
   transactions:
