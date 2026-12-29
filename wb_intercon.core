@@ -28,6 +28,13 @@ filesets:
       - ">=fusesoc:utils:vlog_tb_utils:1.1.0"
       - ">=award-winning:wishbone:wb_bfm:1.1.0"
 
+  arbiter_contract_tb:
+    files:
+      - rtl/verilog/wb_arbiter.v: {file_type: verilogSource}
+      - bench/wb_arbiter_contract_tb.sv
+    file_type: systemVerilogSource
+    depend: ["bmartini::verilog-arbiter"]
+
   constraints:
     files : [data/wb_intercon.sdc: {file_type : SDC}]
 
@@ -82,6 +89,15 @@ targets:
       isim:
         fuse_options: [-d, BROKEN_CLOG2]
     toplevel: wb_intercon_tb
+
+  sim_arbiter_contract:
+    default_tool: icarus
+    description: Directed Wishbone arbiter ownership and termination contract
+    filesets: [arbiter_contract_tb]
+    tools:
+      icarus:
+        iverilog_options: [-g2012]
+    toplevel: wb_arbiter_contract_tb
 
 parameters:
   transactions:
